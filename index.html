@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGITAL HUB. - Smart Tips & Updates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; }
+
+    /* Header */
+    .header { position: sticky; top: 0; z-index: 40; background: #0d1522; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.18); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .header-inner { max-width: 1024px; margin: 0 auto; padding: 0 16px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; }
+    .logo span { color: #38bdf8; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-header { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); cursor: pointer; transition: .15s; }
+    .btn-header:hover { background: rgba(255,255,255,.2); }
+    .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 999px; background: transparent; border: none; color: rgba(255,255,255,.9); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .btn-icon:hover { background: rgba(255,255,255,.15); }
+    @keyframes spinOnce { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-once { animation: spinOnce .65s ease-in-out; }
+
+    /* Main */
+    .main { flex: 1; width: 100%; max-width: 1024px; margin: 0 auto; padding: 20px 16px 110px; }
+
+    /* Hero Banner (Thoda kam chora, thoda zyada lamba) */
+    .hero { position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(135deg, #062e26 0%, #0b3b3c 50%, #0d1522 100%); color: #fff; max-width: 780px; min-height: 330px; padding: 46px 32px; margin: 0 auto 30px; display: flex; align-items: center; box-shadow: 0 12px 28px rgba(13,21,34,.18); }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; display: none; }
+    .hero-content { position: relative; z-index: 2; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .hero-left { max-width: 500px; display: flex; flex-direction: column; gap: 14px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6ee7b7; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); padding: 5px 12px; border-radius: 999px; }
+    .pill-dot { width: 6px; height: 6px; border-radius: 999px; background: #34d399; }
+    .hero-title { font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+    .hero-desc { font-size: 14px; color: rgba(226,232,240,.92); line-height: 1.5; max-width: 460px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-badge { font-size: 12px; font-weight: 500; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.1); padding: 6px 12px; border-radius: 10px; }
+    .btn-cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 12px; background: linear-gradient(90deg, #ef4444, #e11d48); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(225,29,72,.35); transition: .15s; }
+    .btn-cta:hover { filter: brightness(1.06); }
+
+    /* Search Section */
+    .search-wrap { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .search-bar { display: flex; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 6px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+    .search-bar:focus-within { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+    .search-bar input { flex: 1; border: none; outline: none; background: transparent; padding: 10px 12px; font-size: 15px; color: #1e293b; }
+    .search-clear { display: none; border: none; background: transparent; color: #94a3b8; font-size: 18px; padding: 4px 10px; cursor: pointer; }
+    .search-submit { width: 42px; height: 42px; border: none; border-radius: 12px; background: #2563eb; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .search-submit:hover { background: #1d4ed8; }
+
+    /* Posts Section */
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 8px; }
+    .section-head h3 { font-size: 21px; font-weight: 700; color: #0f172a; }
+    .head-meta { display: flex; align-items: center; gap: 8px; }
+    .sync-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #475569; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 999px; background: #94a3b8; }
+    .sync-dot.live { background: #10b981; }
+    .sync-dot.warn { background: #f59e0b; }
+    .post-count { font-size: 13px; color: #64748b; font-weight: 500; }
+
+    .notice { display: none; margin-bottom: 16px; padding: 12px 14px; border-radius: 14px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; }
+    .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,.04); display: flex; flex-direction: column; transition: .18s; }
+    .card:hover { box-shadow: 0 10px 24px rgba(15,23,42,.08); transform: translateY(-2px); }
+    .card-open { cursor: pointer; flex: 1; display: flex; flex-direction: column; }
+    .card-img-wrap { width: 100%; aspect-ratio: 16 / 9; background: #e2e8f0; overflow: hidden; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 14px 16px 8px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .card-title { font-size: 16px; font-weight: 700; color: #0f172a; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-bio { font-size: 13px; color: #64748b; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { padding: 8px 16px 16px; margin-top: auto; }
+    .btn-download { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; transition: .15s; }
+    .btn-download:hover { background: #1d4ed8; }
+
+    .empty-state { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 48px 20px; text-align: center; color: #64748b; }
+    .empty-state strong { display: block; color: #334155; font-size: 16px; margin-bottom: 4px; }
+
+    /* Floating WhatsApp */
+    .wa-float { position: fixed; bottom: 20px; right: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 9px; background: #25D366; color: #fff; font-size: 14px; font-weight: 600; padding: 13px 20px; border-radius: 999px; box-shadow: 0 8px 22px rgba(37,211,102,.4); transition: .15s; }
+    .wa-float:hover { background: #1fb858; }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.65); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 560px; max-height: 90vh; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,.25); display: flex; flex-direction: column; }
+    .modal-header { background: #0d1522; color: #fff; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-header h3 { font-size: 17px; font-weight: 700; }
+    .modal-header p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .detail-img-wrap { position: relative; aspect-ratio: 16 / 9; background: #0f172a; }
+    .detail-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .btn-close { width: 32px; height: 32px; border: none; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-close-dark { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,.55); }
+    .btn-logout { display: none; padding: 5px 12px; border: none; border-radius: 999px; background: #ef4444; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+    /* Forms */
+    .panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; }
+    .panel-head h4 { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .field input, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; color: #0f172a; outline: none; }
+    .field input:focus, .field textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .pass-wrap { position: relative; }
+    .pass-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: transparent; font-size: 12px; font-weight: 600; color: #475569; cursor: pointer; }
+    .btn-primary { width: 100%; padding: 11px 16px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-emerald { background: #059669; }
+    .btn-emerald:hover { background: #047857; }
+    .err-box { display: none; padding: 10px 12px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 12px; font-weight: 600; }
+    .preview-box { display: none; align-items: center; gap: 10px; margin-top: 8px; }
+    .preview-box img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; }
+    .preview-box span { font-size: 12px; font-weight: 600; color: #047857; }
+
+    /* Admin Post Rows */
+    .admin-list { display: flex; flex-direction: column; gap: 8px; }
+    .admin-row { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+    .admin-row img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #e2e8f0; }
+    .admin-row-info { min-width: 0; flex: 1; }
+    .admin-row-title { font-size: 13px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-row-url { font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-sm { border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-edit { background: #fef3c7; color: #92400e; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+    .btn-link { border: none; background: transparent; color: #475569; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+    /* Toast */
+    .toast-wrap { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+    .toast { padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; background: #0f172a; box-shadow: 0 8px 20px rgba(0,0,0,.22); }
+    .toast.success { background: #059669; }
+    .toast.error { background: #dc2626; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">DIGITAL&nbsp;<span>HUB.</span></a>
+      <div class="header-actions">
+        <button id="openAdminBtn" type="button" class="btn-header">+ Admin</button>
+        <button id="refreshBtn" type="button" class="btn-header" title="Refresh Posts" aria-label="Refresh Posts">
+          <svg id="refreshIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+        </button>
+        <button id="headerSearchBtn" type="button" class="btn-icon" title="Search" aria-label="Search">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <img id="bannerBgImg" class="hero-bg" src="" alt="" fetchpriority="high" decoding="async" />
+      <div class="hero-content">
+        <div class="hero-left">
+          <div id="bannerSubtitle" class="pill"><span class="pill-dot"></span>SMART TIPS • TECH TRICKS • AI TOOLS</div>
+          <h1 id="bannerTitle" class="hero-title">Jugaad AI</h1>
+          <p class="hero-desc">Your daily hub for smart mobile tips, useful updates, and practical AI guides — all in one clean feed.</p>
+          <div class="hero-badges">
+            <span class="hero-badge">Mobile Tips</span>
+            <span class="hero-badge">AI Guide</span>
+            <span class="hero-badge">Quick Updates</span>
+          </div>
+        </div>
+        <a id="bannerCtaBtn" class="btn-cta" href="https://whatsapp.com/channel/0029Vb9vOLWFsn0b63weXK0v" target="_blank" rel="noopener noreferrer">
+          Stay Connected
+        </a>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section class="search-wrap">
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search posts, tips and updates..." aria-label="Search posts" />
+        <button id="clearSearchBtn" type="button" class="search-clear" aria-label="Clear search">&times;</button>
+        <button id="searchSubmitBtn" type="button" class="search-submit" aria-label="Run search">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Posts -->
+    <section>
+      <div id="firebaseNotice" class="notice"></div>
+      <div class="section-head">
+        <h3>Latest Posts</h3>
+        <div class="head-meta">
+          <span class="sync-badge"><span id="syncDot" class="sync-dot"></span><span id="syncText">Ready</span></span>
+          <span id="postCountLabel" class="post-count">0 posts</span>
+        </div>
+      </div>
+      <div id="postsGrid" class="posts-grid hidden"></div>
+      <div id="emptyState" class="empty-state">
+        <strong id="emptyStateTitle">No posts yet</strong>
+        <span id="emptyStateSub">Use the + Admin button above to publish your first post.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating WhatsApp Channel Button -->
+  <a id="whatsappFloatBtn" class="wa-float" href="https://whatsapp.com/channel/0029Vb9vOLWFsn0b63weXK0v" target="_blank" rel="noopener noreferrer">
+    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.77 14.23c-.24.67-1.4 1.29-1.93 1.37-.49.07-1.12.1-1.81-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.37Z" />
+    </svg>
+    <span>WhatsApp Channel</span>
+  </a>
+
+  <!-- Post Detail Modal -->
+  <div id="postDetailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="detail-img-wrap">
+        <img id="detailImg" src="" alt="" />
+        <button id="closeDetailBtn" type="button" class="btn-close btn-close-dark" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="detailTitle" style="font-size:20px;font-weight:800;color:#0f172a;"></h3>
+        <p id="detailDesc" style="font-size:14px;color:#475569;line-height:1.55;white-space:pre-line;"></p>
+        <a id="detailDownloadBtn" class="btn-download hidden" href="#" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminModalTitle">Admin Login</h3>
+          <p id="adminModalSubtitle">Enter your credentials to unlock Admin Panel</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="logoutBtn" type="button" class="btn-logout">Logout</button>
+          <button id="closeAdminBtn" type="button" class="btn-close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Login Form -->
+        <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+          <div id="loginErrorMsg" class="err-box"></div>
+          <div class="field">
+            <label for="adminUsername">Username</label>
+            <input id="adminUsername" type="text" required autocomplete="off" placeholder="Enter username" />
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <div class="pass-wrap">
+              <input id="adminPassword" type="password" required placeholder="Enter password" style="padding-right:58px;" />
+              <button id="toggleAdminPass" type="button" class="pass-toggle">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Unlock Admin Panel</button>
+        </form>
+
+        <!-- Dashboard -->
+        <div id="adminDashboard" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+          <form id="postForm" class="panel">
+            <div class="panel-head">
+              <h4 id="postFormHeading">Publish New Post</h4>
+              <button id="cancelEditPostBtn" type="button" class="btn-link hidden">Cancel Edit</button>
+            </div>
+            <input id="editingPostId" type="hidden" value="" />
+            <div class="field">
+              <label for="postThumbInput">Thumbnail URL or imgbb HTML Code</label>
+              <textarea id="postThumbInput" rows="2" required placeholder='https://i.ibb.co/... OR <a href="..."><img src="..."></a>'></textarea>
+              <div id="thumbPreviewBox" class="preview-box">
+                <img id="thumbPreviewImg" src="" alt="Preview" />
+                <span>Image detected</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="postTitleInput">Title</label>
+              <input id="postTitleInput" type="text" required placeholder="Enter post title" />
+            </div>
+            <div class="field">
+              <label for="postBioInput">Bio / Description (Optional)</label>
+              <textarea id="postBioInput" rows="2" placeholder="Short description..."></textarea>
+            </div>
+            <div class="field">
+              <label for="postLinkInput">Download / Direct Link</label>
+              <input id="postLinkInput" type="text" required placeholder="https://example.com/file" />
+            </div>
+            <button id="submitPostBtn" type="submit" class="btn-primary">Publish Post</button>
+          </form>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <h4 style="font-size:14px;font-weight:700;">Manage Posts</h4>
+            <div id="adminPostsList" class="admin-list"></div>
+          </div>
+
+          <form id="bannerSettingsForm" class="panel">
+            <h4 style="font-size:14px;font-weight:700;">Banner & WhatsApp Settings</h4>
+            <div class="field">
+              <label for="bannerTitleInput">Banner Title</label>
+              <input id="bannerTitleInput" type="text" />
+            </div>
+            <div class="field">
+              <label for="bannerSubtitleInput">Banner Subtitle</label>
+              <input id="bannerSubtitleInput" type="text" />
+            </div>
+            <div class="field">
+              <label for="bannerBgInput">Banner Image URL or imgbb HTML</label>
+              <input id="bannerBgInput" type="text" />
+            </div>
+            <div class="field">
+              <label for="whatsappUrlInput">WhatsApp Channel Link</label>
+              <input id="whatsappUrlInput" type="text" />
+            </div>
+            <button type="submit" class="btn-primary btn-emerald">Save Settings</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-wrap"></div>
+
+  <!-- Core App Script -->
+  <script>
+    const ADMIN_USER = 'jugaadai7197';
+    const ADMIN_PASS = 'jugaadai7197';
+    const DEFAULT_WHATSAPP = 'https://whatsapp.com/channel/0029Vb9vOLWFsn0b63weXK0v';
+    const DEFAULT_THUMB = 'https://i.ibb.co/TB8Swgnv/1798657657960.jpg';
+    const CACHE_POSTS_KEY = 'digital_hub_posts_v1';
+    const CACHE_SETTINGS_KEY = 'digital_hub_settings_v1';
+    const AUTH_KEY = 'digital_hub_admin_auth';
+
+    const state = {
+      posts: [],
+      settings: {
+        bannerTitle: 'Jugaad AI',
+        bannerSubtitle: 'SMART TIPS • TECH TRICKS • AI TOOLS',
+        bannerBgUrl: '',
+        whatsappUrl: DEFAULT_WHATSAPP
+      },
+      search: ''
+    };
+
+    function showToast(msg, type) {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast' + (type ? ' ' + type : '');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    function setSyncStatus(mode, label) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+      if (txt) txt.textContent = label;
+      if (dot) dot.className = 'sync-dot' + (mode ? ' ' + mode : '');
+    }
+
+    function showNotice(msg) {
+      const el = document.getElementById('firebaseNotice');
+      if (!msg) { el.style.display = 'none'; el.textContent = ''; }
+      else { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    function extractImageUrl(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim();
+      const m = s.match(/src\s*=\s*["']([^"']+)["']/i);
+      return m && m[1] ? m[1].trim() : s;
+    }
+
+    function normalizeUrl(raw) {
+      if (!raw) return '#';
+      const s = String(raw).trim();
+      if (!s || s === '#') return '#';
+      return /^https?:\/\//i.test(s) ? s : 'https://' + s;
+    }
+
+    function esc(v) {
+      return String(v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function saveCache() {
+      try {
+        localStorage.setItem(CACHE_POSTS_KEY, JSON.stringify(state.posts));
+        localStorage.setItem(CACHE_SETTINGS_KEY, JSON.stringify(state.settings));
+      } catch (_) {}
+    }
+
+    function loadCache() {
+      try {
+        const p = localStorage.getItem(CACHE_POSTS_KEY);
+        if (p) { const arr = JSON.parse(p); if (Array.isArray(arr)) state.posts = arr; }
+        const s = localStorage.getItem(CACHE_SETTINGS_KEY);
+        if (s) state.settings = Object.assign({}, state.settings, JSON.parse(s));
+      } catch (_) {}
+    }
+
+    function applySettings() {
+      const s = state.settings;
+      document.getElementById('bannerTitle').textContent = s.bannerTitle || 'Jugaad AI';
+      document.getElementById('bannerSubtitle').innerHTML = '<span class="pill-dot"></span>' + esc(s.bannerSubtitle || 'SMART TIPS • TECH TRICKS • AI TOOLS');
+      const bg = document.getElementById('bannerBgImg');
+      const bgUrl = extractImageUrl(s.bannerBgUrl);
+      if (bgUrl) { bg.src = bgUrl; bg.style.display = 'block'; } else { bg.style.display = 'none'; }
+      const wa = normalizeUrl(s.whatsappUrl || DEFAULT_WHATSAPP);
+      document.getElementById('bannerCtaBtn').href = wa;
+      document.getElementById('whatsappFloatBtn').href = wa;
+      document.getElementById('bannerTitleInput').value = s.bannerTitle || '';
+      document.getElementById('bannerSubtitleInput').value = s.bannerSubtitle || '';
+      document.getElementById('bannerBgInput').value = s.bannerBgUrl || '';
+      document.getElementById('whatsappUrlInput').value = s.whatsappUrl || DEFAULT_WHATSAPP;
+    }
+
+    function renderPosts() {
+      const grid = document.getElementById('postsGrid');
+      const empty = document.getElementById('emptyState');
+      const count = document.getElementById('postCountLabel');
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.posts.filter(p => !q || (p.title || '').toLowerCase().includes(q) || (p.bio || '').toLowerCase().includes(q));
+
+      count.textContent = filtered.length + (filtered.length === 1 ? ' post' : ' posts');
+
+      if (!filtered.length) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        document.getElementById('emptyStateTitle').textContent = q ? 'No matching posts found' : 'No posts yet';
+        document.getElementById('emptyStateSub').textContent = q ? 'Try another search keyword.' : 'Use the + Admin button above to publish your first post.';
+      } else {
+        empty.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.innerHTML = filtered.map(p => {
+          const thumb = esc(extractImageUrl(p.thumbnail) || DEFAULT_THUMB);
+          const title = esc(p.title || 'Untitled');
+          const bio = esc(p.bio || '');
+          const link = esc(normalizeUrl(p.downloadUrl || '#'));
+          return `
+            <article class="card">
+              <div class="card-open" data-open-id="${esc(p.id)}">
+                <div class="card-img-wrap">
+                  <img class="card-img" src="${thumb}" alt="${title}" loading="lazy" decoding="async" onerror="this.src='${DEFAULT_THUMB}'" />
+                </div>
+                <div class="card-body">
+                  <h4 class="card-title">${title}</h4>
+                  ${bio ? `<p class="card-bio">${bio}</p>` : ''}
+                </div>
+              </div>
+              <div class="card-footer">
+                <a class="btn-download" href="${link}" target="_blank" rel="noopener noreferrer" data-dl="true">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                  </svg>
+                  <span>Download</span>
+                </a>
+              </div>
+            </article>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-open-id]').forEach(el => {
+          el.addEventListener('click', () => {
+            const post = state.posts.find(x => x.id === el.getAttribute('data-open-id'));
+            if (post) openDetail(post);
+          });
+        });
+
+        grid.querySelectorAll('a[data-dl="true"]').forEach(a => {
+          a.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          });
+        });
+      }
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const box = document.getElementById('adminPostsList');
+      if (!state.posts.length) {
+        box.innerHTML = '<p style="font-size:12px;color:#64748b;">No posts yet.</p>';
+        return;
+      }
+      box.innerHTML = state.posts.map(p => `
+        <div class="admin-row">
+          <img src="${esc(extractImageUrl(p.thumbnail) || DEFAULT_THUMB)}" alt="" onerror="this.src='${DEFAULT_THUMB}'" />
+          <div class="admin-row-info">
+            <div class="admin-row-title">${esc(p.title || 'Untitled')}</div>
+            <div class="admin-row-url">${esc(p.downloadUrl || '')}</div>
+          </div>
+          <button type="button" class="btn-sm btn-edit" data-edit="${esc(p.id)}">Edit</button>
+          <button type="button" class="btn-sm btn-del" data-del="${esc(p.id)}">Delete</button>
+        </div>`).join('');
+
+      box.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = state.posts.find(x => x.id === btn.getAttribute('data-edit'));
+          if (!p) return;
+          document.getElementById('editingPostId').value = p.id;
+          document.getElementById('postThumbInput').value = p.thumbnail || '';
+          document.getElementById('postTitleInput').value = p.title || '';
+          document.getElementById('postBioInput').value = p.bio || '';
+          document.getElementById('postLinkInput').value = p.downloadUrl || '';
+          document.getElementById('postFormHeading').textContent = 'Edit Post';
+          document.getElementById('submitPostBtn').textContent = 'Update Post';
+          document.getElementById('cancelEditPostBtn').classList.remove('hidden');
+          updatePreview();
+        });
+      });
+
+      box.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this post?')) return;
+          await window.hubDeletePost(btn.getAttribute('data-del'));
+          showToast('Post deleted');
+        });
+      });
+    }
+
+    function openDetail(p) {
+      document.getElementById('detailImg').src = extractImageUrl(p.thumbnail) || DEFAULT_THUMB;
+      document.getElementById('detailTitle').textContent = p.title || 'Untitled';
+      const desc = document.getElementById('detailDesc');
+      desc.textContent = p.bio || '';
+      desc.classList.toggle('hidden', !p.bio);
+      const dl = document.getElementById('detailDownloadBtn');
+      const url = normalizeUrl(p.downloadUrl || '#');
+      if (url && url !== '#') { dl.href = url; dl.classList.remove('hidden'); } else { dl.classList.add('hidden'); }
+      document.getElementById('postDetailModal').classList.add('open');
+    }
+
+    function updatePreview() {
+      const url = extractImageUrl(document.getElementById('postThumbInput').value);
+      const box = document.getElementById('thumbPreviewBox');
+      if (url && /^https?:\/\//i.test(url)) {
+        document.getElementById('thumbPreviewImg').src = url;
+        box.style.display = 'flex';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('postForm').reset();
+      document.getElementById('editingPostId').value = '';
+      document.getElementById('postFormHeading').textContent = 'Publish New Post';
+      document.getElementById('submitPostBtn').textContent = 'Publish Post';
+      document.getElementById('cancelEditPostBtn').classList.add('hidden');
+      document.getElementById('thumbPreviewBox').style.display = 'none';
+    }
+
+    function syncAdminUI() {
+      const ok = sessionStorage.getItem(AUTH_KEY) === '1';
+      document.getElementById('adminLoginForm').classList.toggle('hidden', ok);
+      document.getElementById('adminDashboard').classList.toggle('hidden', !ok);
+      document.getElementById('logoutBtn').style.display = ok ? 'inline-block' : 'none';
+      document.getElementById('adminModalTitle').textContent = ok ? 'Admin Dashboard' : 'Admin Login';
+      document.getElementById('adminModalSubtitle').textContent = ok ? 'Manage posts and site settings' : 'Enter your credentials to unlock Admin Panel';
+    }
+
+    window.hubSavePost = async (data, editId) => {
+      if (editId) state.posts = state.posts.map(p => p.id === editId ? Object.assign({}, p, data) : p);
+      else state.posts.unshift(Object.assign({ id: 'post_' + Date.now(), createdAt: Date.now() }, data));
+      saveCache(); renderPosts();
+    };
+    window.hubDeletePost = async (id) => {
+      state.posts = state.posts.filter(p => p.id !== id);
+      saveCache(); renderPosts();
+    };
+    window.hubSaveSettings = async (settings) => {
+      state.settings = Object.assign({}, state.settings, settings);
+      saveCache(); applySettings();
+    };
+
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', e => {
+      state.search = e.target.value;
+      clearBtn.style.display = state.search.trim() ? 'inline-block' : 'none';
+      renderPosts();
+    });
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = ''; state.search = ''; clearBtn.style.display = 'none'; renderPosts(); searchInput.focus();
+    });
+    document.getElementById('searchSubmitBtn').addEventListener('click', renderPosts);
+    document.getElementById('headerSearchBtn').addEventListener('click', () => {
+      searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => searchInput.focus(), 250);
+    });
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.remove('spin-once'); void icon.offsetWidth; icon.classList.add('spin-once');
+      renderPosts(); showToast('Refreshed');
+    });
+    document.getElementById('closeDetailBtn').addEventListener('click', () => document.getElementById('postDetailModal').classList.remove('open'));
+    document.getElementById('postDetailModal').addEventListener('click', e => { if (e.target.id === 'postDetailModal') e.target.classList.remove('open'); });
+    document.getElementById('openAdminBtn').addEventListener('click', () => { syncAdminUI(); document.getElementById('adminModal').classList.add('open'); });
+    document.getElementById('closeAdminBtn').addEventListener('click', () => document.getElementById('adminModal').classList.remove('open'));
+    document.getElementById('adminModal').addEventListener('click', e => { if (e.target.id === 'adminModal') e.target.classList.remove('open'); });
+
+    document.getElementById('toggleAdminPass').addEventListener('click', () => {
+      const inp = document.getElementById('adminPassword');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      document.getElementById('toggleAdminPass').textContent = show ? 'Hide' : 'Show';
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('adminUsername').value.trim();
+      const p = document.getElementById('adminPassword').value;
+      const err = document.getElementById('loginErrorMsg');
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        sessionStorage.setItem(AUTH_KEY, '1');
+        err.style.display = 'none';
+        document.getElementById('adminLoginForm').reset();
+        syncAdminUI();
+        showToast('Admin unlocked', 'success');
+      } else {
+        err.textContent = 'Invalid username or password.';
+        err.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      syncAdminUI();
+      showToast('Logged out');
+    });
+
+    document.getElementById('postThumbInput').addEventListener('input', updatePreview);
+    document.getElementById('cancelEditPostBtn').addEventListener('click', resetForm);
+
+    document.getElementById('postForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const editId = document.getElementById('editingPostId').value;
+      const payload = {
+        thumbnail: extractImageUrl(document.getElementById('postThumbInput').value),
+        title: document.getElementById('postTitleInput').value.trim(),
+        bio: document.getElementById('postBioInput').value.trim(),
+        downloadUrl: normalizeUrl(document.getElementById('postLinkInput').value.trim()),
+        updatedAt: Date.now()
+      };
+      await window.hubSavePost(payload, editId);
+      resetForm();
+      showToast(editId ? 'Post updated' : 'Post published', 'success');
+    });
+
+    document.getElementById('bannerSettingsForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      await window.hubSaveSettings({
+        bannerTitle: document.getElementById('bannerTitleInput').value.trim(),
+        bannerSubtitle: document.getElementById('bannerSubtitleInput').value.trim(),
+        bannerBgUrl: extractImageUrl(document.getElementById('bannerBgInput').value.trim()),
+        whatsappUrl: normalizeUrl(document.getElementById('whatsappUrlInput').value.trim() || DEFAULT_WHATSAPP)
+      });
+      showToast('Settings saved', 'success');
+    });
+
+    loadCache();
+    applySettings();
+    renderPosts();
+    window.__hubBridge = { state, saveCache, applySettings, renderPosts, setSyncStatus, showNotice };
+  </script>
+
+  <!-- Firebase Realtime Database Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set, update, remove } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAs4yAh_TAZqeJ-afpb6yiyq1ja1Ilaq0E",
+      authDomain: "pk-legend-tool.firebaseapp.com",
+      databaseURL: "https://pk-legend-tool-default-rtdb.firebaseio.com",
+      projectId: "pk-legend-tool",
+      storageBucket: "pk-legend-tool.firebasestorage.app",
+      messagingSenderId: "747152911726",
+      appId: "1:747152911726:web:ca092c5db52e84c9f8657f",
+      measurementId: "G-7ZYFH55YCX"
+    };
+
+    const bridge = window.__hubBridge;
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      let connected = false;
+      const timer = setTimeout(() => { if (!connected) bridge.setSyncStatus('warn', 'Cached'); }, 2500);
+
+      onValue(ref(db, 'posts'), snap => {
+        connected = true;
+        clearTimeout(timer);
+        bridge.showNotice('');
+        bridge.setSyncStatus('live', 'Live');
+        const raw = snap.val() || {};
+        bridge.state.posts = Object.keys(raw)
+          .map(k => Object.assign({ id: k }, raw[k]))
+          .sort((a, b) => (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0));
+        bridge.saveCache();
+        bridge.renderPosts();
+      }, err => {
+        clearTimeout(timer);
+        bridge.setSyncStatus('warn', 'Local');
+        bridge.showNotice('Firebase sync notice: ' + (err.message || 'Check database rules.'));
+      });
+
+      onValue(ref(db, 'settings'), snap => {
+        const val = snap.val();
+        if (val) {
+          bridge.state.settings = Object.assign({}, bridge.state.settings, val);
+          bridge.saveCache();
+          bridge.applySettings();
+        }
+      });
+
+      window.hubSavePost = async (data, editId) => {
+        try {
+          if (editId) await update(ref(db, 'posts/' + editId), data);
+          else await set(push(ref(db, 'posts')), Object.assign({ createdAt: Date.now() }, data));
+        } catch (err) {
+          bridge.showNotice('Save failed: ' + (err.message || 'Check rules.'));
+        }
+      };
+
+      window.hubDeletePost = async (id) => {
+        try { await remove(ref(db, 'posts/' + id)); }
+        catch (err) { bridge.showNotice('Delete failed: ' + (err.message || 'Check rules.')); }
+      };
+
+      window.hubSaveSettings = async (settings) => {
+        try { await update(ref(db, 'settings'), settings); }
+        catch (err) { bridge.showNotice('Settings failed: ' + (err.message || 'Check rules.')); }
+      };
+    } catch (_) {
+      bridge.setSyncStatus('warn', 'Local');
+    }
+  </script>
+</body>
+</html>
